@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS Online Shop</title>
+<meta name="description" content="SS Online Shop — Belanja Mudah, Stok Terjamin. Beauty & Everyday Essentials, 100% Original.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F05A24; --blue:#1f4e9c; --ink:#20242e; --muted:#7b8190;
+    --paper:#ffffff; --wash:#f6f8fc; --line:#e8ebf1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--paper);min-height:100vh;overflow-x:hidden;
+    display:flex;flex-direction:column;align-items:center;
+    padding:46px 22px 32px;-webkit-font-smoothing:antialiased;position:relative;
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none}
+  .blob.b1{width:320px;height:320px;background:#ffd0bd;top:-90px;left:-70px;animation:float1 14s ease-in-out infinite}
+  .blob.b2{width:280px;height:280px;background:#c9d9f5;bottom:-80px;right:-70px;animation:float2 16s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,26px) scale(1.08)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-28px,-22px) scale(1.06)}}
+  .wrap{width:100%;max-width:460px;text-align:center;position:relative;z-index:1}
+  .rise{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.22,.9,.3,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}
+  .d4{animation-delay:.44s}.d5{animation-delay:.56s}.d6{animation-delay:.68s}.d7{animation-delay:.8s}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  .logo{
+    width:100%;max-width:290px;height:auto;display:block;margin:0 auto 6px;
+    mix-blend-mode:multiply;animation:floatLogo 6s ease-in-out infinite;
+    filter:drop-shadow(0 12px 24px rgba(31,78,156,.12));
+  }
+  @keyframes floatLogo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-.6deg)}}
+  .strap{color:var(--muted);font-size:.95rem;font-weight:500;line-height:1.55;max-width:360px;margin:12px auto 22px}
+  .verified{display:inline-flex;align-items:center;gap:8px;background:var(--wash);color:var(--blue);font-weight:700;font-size:.82rem;padding:9px 17px;border-radius:999px;margin-bottom:26px}
+  .verified .pulse{width:9px;height:9px;border-radius:50%;background:#22c55e;position:relative}
+  .verified .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+  .links{display:flex;flex-direction:column;gap:12px;text-align:left}
+  .link{
+    display:flex;align-items:center;gap:13px;text-decoration:none;position:relative;overflow:hidden;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 17px;color:var(--ink);
+    transition:transform .18s cubic-bezier(.22,.9,.3,1),border-color .18s ease,box-shadow .18s ease;
+  }
+  .link:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 14px 30px rgba(240,90,36,.16)}
+  .link:active{transform:translateY(-1px) scale(.99)}
+  .mark{width:42px;height:42px;border-radius:11px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;background:var(--wash)}
+  .mark svg{width:22px;height:22px}
+  .t{font-weight:700;font-size:1rem;line-height:1.2}
+  .s{color:var(--muted);font-size:.82rem;margin-top:2px}
+  .grow{flex:1;min-width:0}
+  .go{color:var(--orange);font-size:1.35rem;font-weight:700;flex:0 0 auto;transition:transform .18s ease}
+  .link:hover .go{transform:translateX(5px)}
+  .link.primary{background:var(--orange);border-color:var(--orange)}
+  .link.primary .t{color:#fff}
+  .link.primary .s{color:#ffe4d8}
+  .link.primary .mark{background:rgba(255,255,255,.22)}
+  .link.primary .go{color:#fff}
+  .link.primary::before{
+    content:"";position:absolute;top:0;left:-70%;width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);
+    transform:skewX(-18deg);animation:shine 3.6s ease-in-out infinite;
+  }
+  @keyframes shine{0%{left:-70%}55%,100%{left:130%}}
+  .link.blue{border-color:#c8d6ee}
+  .link.blue .t{color:var(--blue)}
+  .link.blue .go{color:var(--blue)}
+  .note{margin:24px auto 0;max-width:360px;color:var(--muted);font-size:.85rem;line-height:1.6}
+  .wm{margin-top:20px;font-size:.71rem;letter-spacing:.22em;color:#b9c0cc;font-weight:600}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+  @media (max-width:420px){ .logo{max-width:250px} }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="wrap">
+    <img class="logo" src="logo-ss.jpg" alt="SS Online Shop — Belanja Mudah, Stok Terjamin">
+    <p class="strap rise d2">Beauty & Everyday Essentials. Produk 100% Original & Ready Stock — Harga Grosir, Untung Lebih Besar.</p>
+    <div class="verified rise d3"><span class="pulse"></span> Ready Stock · 100% Original</div>
+    <div class="links">
+      <a class="link primary rise d4" href="https://wa.me/6285697170314" target="_blank" rel="noopener">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.2 1.3-2 1.4-.5.1-1.2.2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9 0-1.3.7-2 .9-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.3 0 .5-.1.2-.2.4-.3.5-.2.2-.3.4-.1.7.1.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.6-.1.1-.2.6-.7.8-1 .2-.2.3-.2.6-.1.2.1 1.5.7 1.7.9.2.1.4.2.4.3.1.1.1.5-.1 1.1Z"/></svg></div>
+        <div class="grow"><div class="t">WhatsApp SS Online Shop</div><div class="s">Chat & Order Langsung</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="link blue rise d5" href="https://shopee.co.id/tokossonlineshop" target="_blank" rel="noopener">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="#1f4e9c"><path d="M6 7V6a6 6 0 1 1 12 0v1h2.2c.5 0 .9.4 1 .9l-1.3 9.2a2 2 0 0 1-2 1.9H6.1a2 2 0 0 1-2-1.9L2.8 7.9c.1-.5.5-.9 1-.9H6Zm2 0h8V6a4 4 0 1 0-8 0v1Z"/></svg></div>
+        <div class="grow"><div class="t">Shopee — Toko SS Online</div><div class="s">Beauty & Perawatan</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="link blue rise d6" href="https://shopee.co.id/sssembako" target="_blank" rel="noopener">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="#1f4e9c"><path d="M4 5h2l1.2 8.3a2 2 0 0 0 2 1.7h6.6a2 2 0 0 0 2-1.6L20 8H7M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg></div>
+        <div class="grow"><div class="t">Shopee — SS Sembako</div><div class="s">Sembako & Kebutuhan Harian</div></div>
+        <div class="go">›</div>
+      </a>
+    </div>
+    <p class="note rise d7">Pesanan Sabtu setelah jam 12 siang diproses hari Senin. Harga grosir untuk reseller.</p>
+    <div class="wm">TOKO SS ONLINE SHOP</div>
+  </div>
+</body>
+</html>
