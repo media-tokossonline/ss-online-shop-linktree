@@ -43,16 +43,12 @@
   @keyframes rise{to{opacity:1;transform:translateY(0)}}
 
   .plate{
-    background:#fff;border-radius:30px;padding:26px 26px 20px;
-    box-shadow:var(--shadow-md);margin:0 auto 22px;max-width:330px;
-    animation:floatPlate 7s ease-in-out infinite;position:relative;overflow:hidden;
-  }
-  .plate::after{
-    content:"";position:absolute;inset:0;border-radius:30px;
-    background:linear-gradient(135deg,rgba(240,90,36,.06),rgba(31,78,156,.05));pointer-events:none;
+    padding:0;margin:0 auto 24px;max-width:320px;
+    animation:floatPlate 7s ease-in-out infinite;
+    filter:drop-shadow(0 12px 28px rgba(31,78,156,.16));
   }
   @keyframes floatPlate{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-.5deg)}}
-  .plate img{width:100%;height:auto;display:block;position:relative;z-index:1}
+  .plate img{width:100%;height:auto;display:block}
 
   .verified{
     display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--blue);
@@ -114,7 +110,7 @@
   <div class="wrap">
 
     <div class="plate rise d1">
-      <img src="logo-ss.jpg" alt="SS Online Shop — Belanja Mudah, Stok Terjamin">
+      <img src="logo-trans.png" alt="SS Online Shop — Belanja Mudah, Stok Terjamin">
     </div>
 
     <div style="text-align:center">
